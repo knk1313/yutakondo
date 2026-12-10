@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { profile } from "@/data/profile";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,6 +40,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <RevealOnScroll />
+        <SmoothScroll />
       </body>
     </html>
   );

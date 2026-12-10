@@ -18,9 +18,8 @@
     --tl-axis: 10rem;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+/* スムーススクロールとアンカーリンクの移動は Lenis（SmoothScroll.tsx）が担う。
+   CSS の scroll-behavior: smooth と併用すると二重に補間されるので使わない。 */
 
 /* --- スクロール連動フェードイン ------------------------------------------
    data-reveal を付けた要素は画面外では隠れており、入った時点で
@@ -66,10 +65,6 @@ html {
 /* モーション低減を選んでいる環境には動きを見せない（常に表示）。
    上のブロックより後に書くことで、同じ詳細度でこちらを勝たせている。 */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     [data-reveal],
     [data-reveal-axis] {
         opacity: 1;
