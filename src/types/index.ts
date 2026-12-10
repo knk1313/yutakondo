@@ -1,7 +1,8 @@
 export type Profile = {
     name: { ja: string; en: string }
     affiliation: string
-    title: string
+    /** 所属研究室 */
+    lab: string
     bio: string
     residence: string
     birthYearMonth: string

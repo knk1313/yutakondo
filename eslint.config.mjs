@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // テンプレートは submodule で参照しているだけなので、こちらでは検査しない
+    "vendor/**",
   ]),
 ]);
 

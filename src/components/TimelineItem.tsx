@@ -1,5 +1,6 @@
+import { TextLink } from '@template/components/TextLink'
 import type { Activity } from '@/types'
-import { Badge } from './Badge'
+import { bodyText } from './layout'
 
 type Props = {
     activity: Activity
@@ -29,56 +30,51 @@ export function TimelineItem({ activity }: Props) {
     return (
         <li
             data-reveal
-            className="relative grid grid-cols-[1fr] gap-x-6 pb-8 pl-8 sm:grid-cols-[var(--tl-axis)_1fr] sm:pl-0"
+            className="relative grid grid-cols-[1fr] gap-x-6 pb-12 pl-8 last:pb-0 sm:grid-cols-[var(--tl-axis)_1fr] sm:pl-0"
         >
+            {/* 進行中は中抜き丸、終了済みは塗り丸 */}
             <span
                 aria-hidden
-                className={
-                    isOngoing
-                        ? 'absolute left-2 top-1.5 z-10 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-fg-high bg-surface sm:left-[var(--tl-axis)]'
-                        : 'absolute left-2 top-1.5 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-fg-high sm:left-[var(--tl-axis)]'
-                }
+                className={`absolute top-1.5 left-[5px] z-10 size-[11px] -translate-x-1/2 rounded-pill sm:left-[var(--tl-axis)] ${
+                    isOngoing ? 'border-[1.5px] border-foreground bg-eggshell' : 'bg-foreground'
+                }`}
             />
 
-            <p className="whitespace-nowrap text-sm text-fg-low sm:pr-6 sm:text-right">
+            <p className="text-label leading-label tracking-label whitespace-nowrap text-foreground-muted sm:pr-6 sm:text-right">
                 {formatPeriod(activity.period)}
             </p>
 
             <div className="mt-1 sm:mt-0 sm:pl-6">
-                <h3 className="font-bold text-fg-high">{activity.title}</h3>
-                <p className="font-medium text-fg-middle">{activity.subtitle}</p>
+                <h3 className="text-[17px] leading-[25px] tracking-[0.01em]">{activity.title}</h3>
+                <p className="text-label leading-label tracking-label text-foreground-muted">{activity.subtitle}</p>
 
-                <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-fg-middle">
-                    {activity.description}
-                </p>
+                <p className={`mt-4 whitespace-pre-line ${bodyText}`}>{activity.description}</p>
 
                 {links.length > 0 && (
-                    <p className="mt-2 text-sm">
-                        <span className="text-fg-low">関連リンク: </span>
+                    <p className="mt-3 text-[13px] leading-[18px] text-foreground-muted">
+                        関連リンク:{' '}
                         {links.map((link, index) => (
                             <span key={link.label}>
-                                <a
-                                    href={link.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-link underline underline-offset-2 transition-colors hover:text-fg-high"
-                                >
+                                <TextLink href={link.url} target="_blank" rel="noopener noreferrer">
                                     {link.label}
-                                </a>
-                                {index < links.length - 1 && (
-                                    <span className="text-fg-low">, </span>
-                                )}
+                                </TextLink>
+                                {index < links.length - 1 && '、'}
                             </span>
                         ))}
                     </p>
                 )}
 
                 {tags.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <ul aria-label="使用技術" className="mt-4 flex flex-wrap gap-1.5">
                         {tags.map((tag) => (
-                            <Badge key={tag} label={tag} />
+                            <li
+                                key={tag}
+                                className="rounded-pill bg-surface px-2.5 py-1 text-[12px] leading-4 tracking-[0.01em] shadow-ring"
+                            >
+                                {tag}
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 )}
             </div>
         </li>
