@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@template/*": ["./vendor/saas-ui-template/lp/src/*"]
+      "@template/*": ["./src/template/*"]
     }
   },
   "include": [
@@ -31,5 +31,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "vendor"]
+  "exclude": ["node_modules"]
 }

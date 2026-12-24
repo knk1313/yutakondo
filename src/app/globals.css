@@ -1,10 +1,7 @@
 /* デザイントークンとユーティリティ（divider-dotted / trim / focus-ring）は
-   テンプレート（git submodule: vendor/saas-ui-template）の theme.css をそのまま使う。
+   テンプレートからコピーした src/template/theme.css を使う。
    theme.css 自身が tailwindcss を import している。 */
-@import "../../vendor/saas-ui-template/lp/src/styles/theme.css";
-
-/* submodule 内のコンポーネントのクラスも Tailwind に拾わせる */
-@source "../../vendor/saas-ui-template/lp/src/components";
+@import "../template/theme.css";
 
 /* このサイト側の上書き・追加 */
 @theme {
