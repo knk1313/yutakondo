@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+/* デザイントークンとユーティリティ。saas-ui-template からコピーしたもの（経緯は README の「デザイン」）。 */
+@theme {
+  --color-eggshell: #fdfcfc;
+  --color-foreground: #000000;
+  --color-foreground-muted: #736d65; /* measured #777169 darkened to reach 4.5:1 on surface-card */
+  --color-foreground-subtle: #a59f97;
+  --color-surface: #ffffff;
+  --color-surface-card: #f5f3f1;
+  --font-heading: 'Waldenburg', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --text-heading: 32px;
+  --text-body: 18px;
+  --text-label: 14px;
+  --leading-heading: 36px;
+  --leading-body: 28.8px;
+  --leading-label: 21px;
+  --tracking-label: 0.14px;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --spacing-gap-default: 0.75rem;
+
+  /* Observed on LP */
+  --color-primary-hover: #44403b; /* black button hover background */
+  --color-banner-text: #59544f; /* announcement banner copy */
+  --color-capsule: #1c1917; /* CTA capsule background */
+  --color-nav-hover: rgb(41 37 36 / 0.05); /* header nav item hover */
+  --color-focus: #2b7fff; /* keyboard focus outline */
+  --shadow-ring: 0 0 0 0.5px rgb(0 0 0 / 0.125), 0 1px 1px 0 rgb(0 0 0 / 0.04),
+    0 2px 4px 0 rgb(0 0 0 / 0.04); /* white controls */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-eggshell);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    word-break: auto-phrase;
+  }
+}
+
+/* Dotted divider used between FAQ items (repeating 1px dots every 6px). */
+@utility divider-dotted {
+  height: 2px;
+  background-image: repeating-radial-gradient(
+    circle,
+    rgb(0 0 0 / 0.15) 0px,
+    rgb(0 0 0 / 0.15) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  background-size: 6px 100%;
+}
+
+/* The LP trims text boxes to cap height so gaps measure glyph to glyph. */
+@utility trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Focus ring observed on links and buttons: 1px solid outline, 2px offset. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 1px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
