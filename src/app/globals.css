@@ -28,8 +28,9 @@
    走り、いわゆる「カクつき」になる。
 
    @media (scripting: enabled) で囲っているのは保険。JS が動かない環境では
-   is-visible を付ける側がいないので、そもそも隠さない。 */
-@media (scripting: enabled) {
+   is-visible を付ける側がいないので、そもそも隠さない。screen に限るのは、
+   印刷や PDF への保存で、まだスクロールしていない部分が白紙になるのを防ぐため。 */
+@media screen and (scripting: enabled) {
     [data-reveal] {
         opacity: 0;
         transform: translateY(1.5rem);
